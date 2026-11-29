@@ -26,6 +26,7 @@ Un jeu en langage machine dispose donc de quelques milliers d'instructions par i
 4. **N'écrire que ce qui change** (cellules modifiées), à l'aide d'une liste de « cellules sales ».
 5. **Utiliser les commandes matérielles** pour tout ce qui est en bloc (effacer, copier une rangée) plutôt que des boucles du 6803.
 6. **Écrire pendant le retour de trame** quand l'image doit rester propre : attendre le bit 2 de R0 (après `VRM`) puis écrire ; pendant les ≈ 4 ms de retour de trame les commandes ne sont pas suspendues **[B]**.
+7. **Jamais de `CLR`, `INC`, `TST`, `COM`… sur `$BF28-$BF2F`** : ces instructions lisent l'adresse avant d'y écrire, et la lecture lance déjà la commande. Elle s'exécute alors deux fois, la seconde pendant BUSY. Le défaut a été vu sur machine réelle **[A, S26/S27 ; explication B]**, voir `04` §2.3. Toujours utiliser `staa` ou `stab`.
 
 ## 3. Techniques
 

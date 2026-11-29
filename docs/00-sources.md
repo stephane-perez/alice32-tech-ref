@@ -30,6 +30,7 @@ Les chemins ci-dessous sont relatifs à l'archive `alice32.free.fr.zip` fournie 
 | S24 | `documentation/schema_electrique_alice32_corrige.png` | Daniel Coulom | câblage | non redistribué ici |
 | S25 | `src/devices/video/ef9345.cpp` du projet MAME, <https://github.com/mamedev/mame/blob/master/src/devices/video/ef9345.cpp> (branche `master`, consulté le 3 novembre 2026) | Daniel Coulom, Sandro Ronco (licence GPL-2.0+) ; variante TS9347 de Jean-François Del Nero | 80 colonnes : bits de la mosaïque, couleurs, adressage et incrémentation de KRL, rangement en mémoire | **hors de l'archive** ; code d'émulateur, pas une mesure sur le matériel ; d'après son en-tête, il est **dérivé de l'émulation de DCVG5k et DCAlice** (S2) : ce n'est donc pas une source indépendante de DCAlice ; lu, non recopié |
 | S26 | Essais sur une **Alice 32 réelle** des programmes de `exemples/demo/` (chargés par `.wav` produits par `k7wav.py`) | propriétaire du dépôt, novembre 2026 | confirme le format cassette, la mosaïque 80 colonnes, le bitmap de 300 caractères, le changement de TGS en cours de trame, le son 1 bit | comptes rendus d'observation (photos à venir) ; durées non mesurées |
+| S27 | Essais des démos d'effets du dépôt [alice-sandbox](https://github.com/stephane-perez/alice-sandbox) (`effets/` : rotozoom, balle quadrichrome, damier, fil de fer, effets combinés) | propriétaire du dépôt, novembre 2026 | piège des instructions lecture-modification-écriture sur `$BF28-$BF2F` (`04` §2.3) | **émulateur RP6803-Alice** : démos validées ; **Alice 32 réelle** : `balle` essayée (fond non rendu derrière la balle, avant correction) |
 
 Documents du lot « documentation » **hors périmètre** (Alice d'origine à MC6847 ou autres machines) et donc non exploités : *Les Mystères d'Alice*, *Aller plus loin avec Alice*, document interne Matra, *Programmation en assembleur* (Alice d'origine).
 
@@ -40,7 +41,7 @@ Crédits spéciaux : le site, l'émulateur DCAlice et la plupart des conversions
 
 ## Niveaux de confiance
 
-- **[A]** : écrit dans une des sources S1-S26, ou observé sur machine réelle (S26) (l'identifiant est donné ou évident).
+- **[A]** : écrit dans une des sources S1-S27, ou observé sur machine réelle (S26, S27) (l'identifiant est donné ou évident). Une validation sur l'émulateur RP6803-Alice (S27) est signalée comme telle : elle ne vaut pas un essai sur machine réelle.
 - **[B]** : déduit de la ROM (S4) ou du schéma (S1) par l'auteur de ce dépôt.
 - **[C]** : hypothèse.
 
