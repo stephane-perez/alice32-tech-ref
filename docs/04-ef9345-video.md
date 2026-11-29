@@ -56,6 +56,12 @@ attente: tst  $BF20      ; N = bit 7
 ```
 
 - Écrire une nouvelle commande avec le bit d'exécution **pendant** qu'une autre tourne **interrompt** la première (les registres sont alors indéterminés).
+- **Piège : les instructions de lecture-modification-écriture sur `$BF28-$BF2F`** (`CLR`, `INC`, `DEC`, `COM`, `NEG`, décalages…).
+  - **Ce qui se passe** : le 6803 **lit** l'adresse avant d'y écrire (pour `CLR` aussi). Or tout accès, **lecture comprise**, à une adresse « avec exécution » lance la commande chargée dans R0 (§2.1). Un `clr $BF28` lance donc la commande **deux fois** : une fois à la lecture, avec la commande qui était dans R0, puis une fois à l'écriture, un cycle plus tard, **pendant BUSY**.
+  - **Effet constaté [A, S26/S27]** : dans la démo `balle` d'alice-sandbox, un `clr $BF28` servait à remettre une cellule au fond. Sur machine réelle, le fond n'était plus rendu derrière la balle. Dans le simulateur du dépôt, la même instruction écrasait aussi la cellule voisine (KRF avec incrémentation lancé à la lecture).
+  - **Explication [B]** : déduite de la règle d'exécution (§2.1) et du cycle de lecture des instructions lecture-modification-écriture du 6800/6803.
+  - **Règle** : n'accéder à `$BF28-$BF2F` que par une **écriture simple** (`staa`, `stab`, `std`), ou par une lecture **voulue** (`ldaa $BF28`). Pour lancer une commande, charger R1, R2 et R0 par des écritures simples, puis écrire R3 avec exécution (`staa $BF2B`), ou écrire la commande dans `$BF28` par `staa`. Le test de BUSY (`tst $BF20`) est sans danger : `$BF20` n'a pas le bit d'exécution.
+  - **Correction** : validée sur l'émulateur RP6803-Alice ; à confirmer sur machine réelle.
 - **À la mise sous tension** l'état de BUSY est indéterminé : lancer d'abord `NOP` (`$91`, voir le tableau) **sans tester BUSY**. La ROM de l'Alice fait de même (`NOP_EF9345`). *Remarque de la ROM :* son commentaire signale un risque de confusion entre `$90` et `$91` ; la valeur correcte du NOP est **`$91`**.
 - Les commandes sont **suspendues pendant la dernière et la première ligne TV de chaque rangée active** (période d'environ **104 µs**) car le bus mémoire est alors occupé au chargement du tampon de rangée. VRM et VSM ne sont pas suspendues. Les accès aux registres indirects (IND) le sont aussi.
 - Les temps d'exécution du tableau suivant sont donnés **en µs** (une unité = 12 périodes d'horloge = 1 µs).
